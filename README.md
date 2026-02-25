@@ -41,12 +41,6 @@ Implementar un **CRUD** para `Reserva` conectado a **MySQL**, incluyendo:
 - `estado` (String) — `PENDIENTE`, `CONFIRMADA`, `CANCELADA`
 - `nota` (String, opcional)
 
-### Regla anti “doble reserva”
-En MySQL crear un **índice único** para evitar dos reservas para la misma cancha, en la misma fecha y misma hora:
-- UNIQUE (`cancha_id`, `fecha`, `hora_inicio`)
-
-Si se viola, devolver **409 Conflict** con un JSON de error.
-
 ---
 
 ## 2) Endpoints
