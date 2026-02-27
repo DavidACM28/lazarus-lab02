@@ -18,6 +18,18 @@ public class ReservaService {
     @Autowired
     private ReservaRepository reservaRepository;
 
+    /**
+     * Creates a new reservation if no existing reservation conflicts with the same court, date, and start time.
+     * <p>
+     * Builds a {@link ReservaEntity} using the data from the provided {@link ReservaDTO}, converts the
+     * date and start time from {@code String} to {@link java.time.LocalDate} and {@link java.time.LocalTime},
+     * and normalizes the status to uppercase.
+     * </p>
+     *
+     * @param reserva the {@link ReservaDTO} containing the reservation details
+     * @return {@code true} if the reservation was successfully created and saved;
+     *         {@code false} if a reservation already exists for the same court, date, and start time
+     */
     public boolean crearReserva(ReservaDTO reserva){
 
         CanchaEntity cancha = new CanchaEntity(reserva.getCanchaId());
@@ -39,10 +51,30 @@ public class ReservaService {
         return false;
     }
 
+    /**
+     * Retrieves a reservation by its unique identifier.
+     *
+     * @param id the unique identifier of the reservation
+     * @return the {@link ReservaEntity} if found, or {@code null} if no reservation exists with the given ID
+     */
     public ReservaEntity getReservaById(long id){
         return reservaRepository.findById(id).orElse(null);
     }
 
+
+    /**
+     * Retrieves reservations using optional filters.
+     * <p>
+     * Each non-null parameter is applied as a filter. Matching reservations are converted
+     * from {@link ReservaEntity} to {@link ReservaDTO} and returned as a list.
+     * </p>
+     *
+     * @param fecha  the reservation date to filter by (optional; if {@code null}, this filter is ignored)
+     * @param estado the reservation status to filter by (optional; if {@code null}, this filter is ignored)
+     * @param dni    the applicant's DNI to filter by (optional; if {@code null}, this filter is ignored)
+     * @return a {@link List} of {@link ReservaDTO} matching the filters;
+     *         returns an empty list if no reservations match
+     */
     public List<ReservaDTO> getReservaByFiltros(LocalDate fecha, String estado, String dni){
         List<ReservaDTO> reservasDTO = new ArrayList<>();
         Specification<ReservaEntity> spec = Specification.where((_, _, cb) -> cb.conjunction());
@@ -71,11 +103,26 @@ public class ReservaService {
         return reservasDTO;
     }
 
+    /**
+     * Updates the status of a reservation for the given reservation ID.
+     *
+     * @param reserva the {@link ReservaDTO} containing the new status to set
+     * @param id      the unique identifier of the reservation to update
+     * @return {@code true} if the reservation status was successfully updated;
+     *         {@code false} if no reservation was updated (e.g., the ID does not exist)
+     */
     public boolean actualizarEstadoReserva(ReservaDTO reserva, Long id){
         int resultado = reservaRepository.updateEstadoReserva(reserva.getEstado().toUpperCase(), id);
         return resultado != 0;
     }
 
+    /**
+     * Deletes the reservation with the given reservation ID.
+     *
+     * @param id the unique identifier of the reservation to delete
+     * @return {@code true} if the reservation was successfully deleted;
+     *         {@code false} if no reservation exists with the given ID
+     */
     public boolean eliminarReservaById(Long id){
         int resultado = reservaRepository.deteleReservaById(id);
         return resultado != 0;
