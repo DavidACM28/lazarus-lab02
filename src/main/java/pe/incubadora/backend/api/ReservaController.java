@@ -23,9 +23,9 @@ import java.util.Map;
  * REST controller responsible for managing reservations
  * <p>
  *     Provides endpoints for creating, retrieving, updating and deleting
- *     reservations for soccer courts
+ *     reservations for soccer courts.
  * </p>
- * <p> Base path: {@code /api/reservations}</p>
+ * <p> Base path: {@code /api/v1}</p>
  */
 @RestController
 @RequestMapping("/api/v1")
